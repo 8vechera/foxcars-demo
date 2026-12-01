@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- демо закрыто от поисковиков до договорённости с FoxCars -->
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f1f5f9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#050914" media="(prefers-color-scheme: dark)" />
+    <meta name="description" content="Каталог авто с аукционов США" />
+    <title>FoxCars — каталог авто из США</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <!-- Telegram SDK — только в Telegram (tgWebAppData в hash или в sessionStorage SDK); main.tsx ждёт __tgSdk.
+         Telegram.WebApp уже есть (эмулятор в dev) — настоящий SDK не грузим. -->
+    <script>
+      (function () {
+        if (window.Telegram && window.Telegram.WebApp) return;
+        var tg = /[#&]tgWebAppData=/.test(location.hash);
+        try {
+          tg = tg || (sessionStorage.getItem('__telegram__initParams') || '').indexOf('"tgWebAppData"') !== -1;
+        } catch (e) {}
+        if (!tg) return;
+        window.__tgSdk = new Promise(function (resolve) {
+          var s = document.createElement('script');
+          s.src = 'https://telegram.org/js/telegram-web-app.js';
+          s.onload = s.onerror = resolve;
+          document.head.appendChild(s);
+        });
+      })();
+    </script>
+    <!-- Roboto Condensed (шрифт FoxCars, цены и логотип) — после загрузки страницы: не отнимает канал у первого экрана -->
+    <script>
+      addEventListener('load', function () {
+        var l = document.createElement('link');
+        l.rel = 'stylesheet';
+        l.href = 'https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@600;700&display=swap';
+        document.head.appendChild(l);
+      });
+    </script>
+    <script type="module" crossorigin src="./assets/index-rsI3CqvU.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-Dl_DZoUm.js">
+    <link rel="modulepreload" crossorigin href="./assets/engine-D8Y5dYbZ.js">
+    <link rel="modulepreload" crossorigin href="./assets/DemoBadge-PyOBVrVB.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-DEKhd09L.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Для каталога нужен JavaScript.</noscript>
+  </body>
+</html>
